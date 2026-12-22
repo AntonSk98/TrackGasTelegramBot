@@ -1,11 +1,11 @@
 # TrackGasTelegramBot
 
-This bot lets you ask an old phone running MacroDroid to photograph a gas meter. Send `/snap` in the configured Telegram chat and the bot sends `GET http://HOST:PORT/snap` to the phone. MacroDroid is responsible for taking the photo and emailing it; the bot's reply only confirms whether the HTTP request succeeded.
+Send `/snap` in the configured Telegram chat and the bot sends `GET http://HOST:PORT/snap` to a user-configured endpoint. The endpoint can trigger any action, such as photographing a gas meter; the bot's reply only confirms whether the HTTP request succeeded.
 
 ## Setup
 
 1. Create a Telegram bot with [BotFather](https://core.telegram.org/bots#how-do-i-create-a-bot) and send it a message. Find the numeric chat ID in the `message.chat.id` field returned by the [getUpdates API](https://core.telegram.org/bots/api#getupdates). For a group, use the group's ID (usually negative). Anyone in the configured chat can invoke the command.
-2. Set up MacroDroid's HTTP trigger at `/snap` and ensure the phone is reachable from the server.
+2. Set up an HTTP endpoint at `/snap` and ensure it is reachable from the server.
 3. Copy `compose.yaml` to the home server and create a `.env` file next to it:
 
    ```dotenv
@@ -21,7 +21,7 @@ This bot lets you ask an old phone running MacroDroid to photograph a gas meter.
 
 Keep `.env` private and never commit it. The bot uses Telegram long polling, so run only one instance per token and remove any existing Telegram webhook. If the GHCR package is private, authenticate Docker to GHCR before pulling.
 
-Docker's default bridge network can normally reach LAN addresses without publishing a port. If the server's networking requires it, set `NETWORK_MODE=host` in `.env` (host networking depends on the Docker platform; on Linux it shares the server's network namespace). Verify the phone's address from the server and check firewall rules if the request fails.
+Docker's default bridge network can normally reach LAN addresses without publishing a port. If the server's networking requires it, set `NETWORK_MODE=host` in `.env` (host networking depends on the Docker platform; on Linux it shares the server's network namespace). Verify the endpoint's address from the server and check firewall rules if the request fails.
 
 ## Image builds
 
