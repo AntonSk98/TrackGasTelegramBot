@@ -60,7 +60,7 @@ func (b *bot) handle(ctx context.Context, telegram *telegrambot.Bot, u *models.U
 	if u.Message == nil || u.Message.Chat.ID != b.chatID || strings.TrimSpace(u.Message.Text) != "/snap" {
 		return
 	}
-	text := "Photo request sent."
+	text := "Current gas meter reading requested. The value will be delivered to you by email."
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, b.snapURL, nil)
 	if err == nil {
 		var resp *http.Response
@@ -68,12 +68,12 @@ func (b *bot) handle(ctx context.Context, telegram *telegrambot.Bot, u *models.U
 		if err == nil {
 			resp.Body.Close()
 			if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-				err = errors.New("MacroDroid returned an HTTP error")
+				err = errors.New("endpoint returned an HTTP error")
 			}
 		}
 	}
 	if err != nil {
-		text = "Could not send photo request."
+		text = "Could not request the current gas meter reading."
 	}
 	if _, err := telegram.SendMessage(ctx, &telegrambot.SendMessageParams{
 		ChatID: b.chatID,

@@ -58,7 +58,7 @@ func TestHandlesOnlyAuthorizedSnap(t *testing.T) {
 	} {
 		b.telegram.ProcessUpdate(context.Background(), &models.Update{Message: message})
 	}
-	if snaps != 1 || len(replies) != 1 || replies[0] != "42:Photo request sent." {
+	if snaps != 1 || len(replies) != 1 || replies[0] != "42:Current gas meter reading requested. The value will be delivered to you by email." {
 		t.Fatalf("snaps=%d replies=%v", snaps, replies)
 	}
 }
@@ -81,7 +81,7 @@ func TestSnapFailureIsReported(t *testing.T) {
 	b.telegram.ProcessUpdate(context.Background(), &models.Update{
 		Message: &models.Message{Chat: models.Chat{ID: 42}, Text: "/snap"},
 	})
-	if reply != "Could not send photo request." {
+	if reply != "Could not request the current gas meter reading." {
 		t.Fatalf("unexpected reply: %q", reply)
 	}
 }
