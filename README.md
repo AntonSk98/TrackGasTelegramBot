@@ -25,6 +25,8 @@ Docker's default bridge network can normally reach LAN addresses without publish
 
 ## Image builds
 
+The module targets Go 1.27 and uses [`go-telegram/bot`](https://github.com/go-telegram/bot) for Telegram polling and API calls.
+
 A push to the `release` branch tests the bot and builds and publishes `ghcr.io/antonsk98/trackgastelegrambot:latest` using GitHub Actions and `GITHUB_TOKEN`. Allow the workflow to write packages in repository settings if necessary. Forks publish under their own repository name and should update `compose.yaml`.
 
 `HOST`, `PORT`, `BOT_TOKEN`, `CHAT_ID`, and `NETWORK_MODE` are **runtime** settings. GitHub Actions cannot apply its secrets or network settings to a separately managed home server: put them in the server's `.env`, not in the image. No bot credentials are needed by the image-building workflow.
