@@ -1,0 +1,10 @@
+services:
+  bot:
+    image: ghcr.io/antonsk98/trackgastelegrambot:latest
+    restart: unless-stopped
+    network_mode: ${NETWORK_MODE:-bridge}
+    environment:
+      HOST: ${HOST:?Set HOST in .env}
+      PORT: ${PORT:?Set PORT in .env}
+      BOT_TOKEN: ${BOT_TOKEN:?Set BOT_TOKEN in .env}
+      CHAT_ID: ${CHAT_ID:?Set CHAT_ID in .env}
